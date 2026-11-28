@@ -106,12 +106,16 @@ function get_settings() {
 function get_required_capability() {
 	$settings = \EasyTTS\Utils\get_settings();
 
+	$role = get_role( $settings['role'] );
+
 	if ( 'super_admin' === $settings['role'] ) {
 		$capability = 'manage_network';
-	} else {
-		$capabilities = get_role( $settings['role'] )->capabilities;
-		$capabilities = array_keys( $capabilities );
+	} elseif ( $role && ! empty( $role->capabilities ) ) {
+		$capabilities = array_keys( $role->capabilities );
 		$capability   = $capabilities[0];
+	} else {
+		// The selected role no longer exists (e.g. removed custom role), fall back to admins.
+		$capability = 'manage_options';
 	}
 
 	return apply_filters( 'easytts_required_capability', $capability );
