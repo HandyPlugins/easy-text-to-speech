@@ -81,11 +81,10 @@ function convert_text_to_voice( $text, $voice_id, $engine, $post_id = 0 ) {
 	];
 
 	$polly_args        = apply_filters( 'easytts_polly_synthesize_speech_args', $polly_args, $text, $voice_id, $engine );
-	$audio_data        = synthesize_speech( $access_key, $secret_key, $polly_args );
-	$json_decoded_data = json_decode( $audio_data, true );
+	$audio_data = synthesize_speech( $access_key, $secret_key, $polly_args );
 
-	if ( isset( $json_decoded_data['message'] ) ) {
-		return new \WP_Error( 'audio-file-failed', $json_decoded_data['message'] );
+	if ( is_wp_error( $audio_data ) ) {
+		return $audio_data;
 	}
 
 	$filename = uniqid( 'easytts_' );
@@ -298,6 +297,10 @@ function fetch_polly_voices( $region, $access_key, $secret_key ) {
 		return $response;
 	}
 
+	if ( 200 !== wp_remote_retrieve_response_code( $response ) ) {
+		return get_response_error( $response );
+	}
+
 	$body = wp_remote_retrieve_body( $response );
 
 	return json_decode( $body, true );
@@ -337,6 +340,7 @@ function synthesize_speech( $access_key, $secret_key, $polly_args ) {
 			],
 			'body'        => $payload,
 			'httpversion' => '1.1',
+			'timeout'     => 30, // long texts can take more than the default 5 seconds.
 		]
 	);
 
@@ -344,7 +348,34 @@ function synthesize_speech( $access_key, $secret_key, $polly_args ) {
 		return $response;
 	}
 
+	if ( 200 !== wp_remote_retrieve_response_code( $response ) ) {
+		return get_response_error( $response );
+	}
+
 	$body = wp_remote_retrieve_body( $response );
 
 	return $body;
+}
+
+/**
+ * Build an error from a failed Polly response
+ *
+ * @param array $response HTTP response
+ *
+ * @return \WP_Error
+ */
+function get_response_error( $response ) {
+	$code = wp_remote_retrieve_response_code( $response );
+	$data = json_decode( wp_remote_retrieve_body( $response ), true );
+
+	if ( ! empty( $data['message'] ) ) {
+		$message = $data['message'];
+	} elseif ( ! empty( $data['Message'] ) ) {
+		$message = $data['Message'];
+	} else {
+		/* translators: %s: HTTP status code */
+		$message = sprintf( esc_html__( 'Amazon Polly request failed (HTTP %s).', 'easy-text-to-speech' ), $code );
+	}
+
+	return new \WP_Error( 'easytts-polly-error', $message, [ 'status' => $code ] );
 }
