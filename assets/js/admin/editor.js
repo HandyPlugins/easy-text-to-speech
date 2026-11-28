@@ -37,7 +37,10 @@ const withToolbarButton = createHigherOrderComponent((BlockEdit) => {
 
 		// set the selected content in the editor if any or use entire content
 		const selectedBlockContent = () => {
-			let selectedText = window.getSelection().toString();
+			// the editor canvas may be an iframe (always in recent WP versions); the selection lives in its document
+			const canvas = document.querySelector('iframe[name="editor-canvas"]');
+			const canvasWindow = canvas && canvas.contentWindow ? canvas.contentWindow : window;
+			let selectedText = canvasWindow.getSelection().toString();
 			if (!selectedText) {
 				selectedText = jQuery('.wp-block-post-content').text();
 				let blocks = wp.data.select('core/block-editor').getBlocks();

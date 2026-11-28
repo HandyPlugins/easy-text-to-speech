@@ -3,5 +3,5 @@
 		'jquery',
 		'wp-element'
 	),
-	'version' => '95cf41961d7cedd2c5f9'
+	'version' => '0d45458eaa131125712b'
 );
