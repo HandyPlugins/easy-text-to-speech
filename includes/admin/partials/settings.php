@@ -485,7 +485,7 @@ $settings = \EasyTTS\Utils\get_settings();
 				<div class="sui-box-settings-row sui-upsell-row">
 					<div class="sui-upsell-notice" style="padding-left: 0;">
 						<p><?php esc_html_e( 'Upgrade to the Pro version to unlock exclusive access to OpenAI, ElevenLabs, and Deepgram advanced text-to-speech models.', 'easy-text-to-speech' ); ?><br>
-							<a href="https://handyplugins.co/easy-text-to-speech/?utm_source=wp_admin&utm_medium=plugin&utm_campaign=settings_page" rel="noopener noreferrer nofollow" target="_blank" class="sui-button sui-button-purple" style="margin-top: 10px;color:#fff;"><?php esc_html_e( 'Try Easy Text-to-Speech PRO Today', 'magic-login' ); ?></a>
+							<a href="https://handyplugins.co/easy-text-to-speech/?utm_source=wp_admin&utm_medium=plugin&utm_campaign=settings_page" rel="noopener noreferrer nofollow" target="_blank" class="sui-button sui-button-purple" style="margin-top: 10px;color:#fff;"><?php esc_html_e( 'Try Easy Text-to-Speech PRO Today', 'easy-text-to-speech' ); ?></a>
 						</p>
 					</div>
 				</div>

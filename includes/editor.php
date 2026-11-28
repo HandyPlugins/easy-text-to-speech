@@ -180,7 +180,7 @@ function render_template() {
 										$tts_models = \EasyTTS\Constants\OPENAI_TTS_MODELS;
 										?>
 										<div class="sui-form-field">
-											<span class="sui-settings-label"><?php esc_html_e( 'TTS Model', 'handywriter' ); ?></span>
+											<span class="sui-settings-label"><?php esc_html_e( 'TTS Model', 'easy-text-to-speech' ); ?></span>
 											<select name="openai_tts_model" id="openai_tts_model" class="sui-select">
 												<?php foreach ( $tts_models as $tts_model => $model_label ) : ?>
 													<option <?php selected( $tts_model, $settings['openai_tts_model'] ); ?> value="<?php echo esc_attr( $tts_model ); ?>">
@@ -188,7 +188,7 @@ function render_template() {
 													</option>
 												<?php endforeach; ?>
 											</select>
-											<span class="sui-description"><?php esc_html_e( 'tts-1 is optimized for real time text to speech use cases and tts-1-hd is optimized for quality.', 'handywriter' ); ?></span>
+											<span class="sui-description"><?php esc_html_e( 'tts-1 is optimized for real time text to speech use cases and tts-1-hd is optimized for quality.', 'easy-text-to-speech' ); ?></span>
 										</div>
 									</div>
 
@@ -197,7 +197,7 @@ function render_template() {
 										$tts_voices = \EasyTTS\Constants\OPENAI_TTS_VOICES;
 										?>
 										<div class="sui-form-field">
-											<span class="sui-settings-label"><?php esc_html_e( 'TTS Voice', 'handywriter' ); ?></span>
+											<span class="sui-settings-label"><?php esc_html_e( 'TTS Voice', 'easy-text-to-speech' ); ?></span>
 
 											<select name="openai_tts_voice" id="openai_tts_voice" class="sui-select">
 												<?php foreach ( $tts_voices as $tts_voice => $voice_label ) : ?>
@@ -206,7 +206,7 @@ function render_template() {
 													</option>
 												<?php endforeach; ?>
 											</select>
-											<span class="sui-description"><?php esc_html_e( 'The voice to use when generating the audio.', 'handywriter' ); ?></span>
+											<span class="sui-description"><?php esc_html_e( 'The voice to use when generating the audio.', 'easy-text-to-speech' ); ?></span>
 										</div>
 									</div>
 								</div>
@@ -220,7 +220,7 @@ function render_template() {
 										$elevenlabs_voices = [];
 										?>
 										<div class="sui-form-field">
-											<span class="sui-settings-label"><?php esc_html_e( 'TTS Voice', 'handywriter' ); ?></span>
+											<span class="sui-settings-label"><?php esc_html_e( 'TTS Voice', 'easy-text-to-speech' ); ?></span>
 
 											<select name="elevenlabs_tts_voice" id="elevenlabs_tts_voice" class="sui-select">
 												<?php foreach ( $elevenlabs_voices as $tts_voice => $voice_label ) : ?>
@@ -229,7 +229,7 @@ function render_template() {
 													</option>
 												<?php endforeach; ?>
 											</select>
-											<span class="sui-description"><?php esc_html_e( 'The voice to use when generating the audio.', 'handywriter' ); ?></span>
+											<span class="sui-description"><?php esc_html_e( 'The voice to use when generating the audio.', 'easy-text-to-speech' ); ?></span>
 										</div>
 									</div>
 								</div>
