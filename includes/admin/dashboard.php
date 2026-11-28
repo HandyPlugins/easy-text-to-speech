@@ -270,6 +270,13 @@ function generate_voice_callback() {
 		}
 
 		$attachment_id = convert_text_to_voice( $form_data['content'], $form_data['aws_polly_voice'], $form_data['aws_polly_engine'], $post_id );
+	} else {
+		// Other providers are Pro-only, e.g. settings left over after switching back from Pro.
+		wp_send_json_error(
+			array(
+				'message' => esc_html__( 'The selected provider requires Easy Text-to-Speech Pro. Please choose Amazon Polly in the settings.', 'easy-text-to-speech' ),
+			)
+		);
 	}
 
 	if ( is_wp_error( $attachment_id ) ) {
