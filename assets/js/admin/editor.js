@@ -223,8 +223,10 @@ wp.hooks.addFilter('editor.BlockEdit', 'easytts/toolbar-button', withToolbarButt
 					if (wp && wp.media && wp.media.editor) {
 
 						// remove selection to prevent selected content loss while adding audio into the TinyMCE editor
-						if(wpActiveEditor && tinyMCE){
-							tinyMCE.get(wpActiveEditor).selection.collapse();
+						// use the editor that opened the modal; it may have no TinyMCE instance (text-only editors)
+						const tinyEditor = window.tinyMCE && window.tinyMCE.get(editorID);
+						if (tinyEditor) {
+							tinyEditor.selection.collapse();
 						}
 
 						wp.media.editor.activeEditor = editorID;
