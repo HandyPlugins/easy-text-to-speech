@@ -144,7 +144,7 @@ function save_settings() {
 		$masked_polly_access_key_prev = mask_string( get_decrypted_value( $old_settings['aws_polly_access_key'] ), INPUT_MASK_LENGTH );
 		$masked_polly_secret_key_prev = mask_string( get_decrypted_value( $old_settings['aws_polly_secret_key'] ), 0 );
 
-		if ( mask_string( $aws_polly_access_key, INPUT_MASK_LENGTH ) === $masked_polly_access_key_prev ) {
+		if ( $aws_polly_access_key === $masked_polly_access_key_prev ) {
 			$aws_polly_access_key = get_decrypted_value( $old_settings['aws_polly_access_key'] );
 		}
 
