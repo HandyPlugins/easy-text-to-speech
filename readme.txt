@@ -2,9 +2,9 @@
 Contributors:      handyplugins, m_uysl
 Tags:              text-to-speech, voice, audio, accessibility, speech
 Requires at least: 5.7
-Tested up to:      7.1
+Tested up to:      7.2
 Requires PHP:      7.2.5
-Stable tag:        1.2.1
+Stable tag:        1.3
 License:           GPLv3
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -89,6 +89,24 @@ Follow the instructions on our [installation guide](https://handyplugins.co/docs
 2. **Block Editor Integration** – Demonstrates integration with the block editor for easy audio conversion.
 
 == Changelog ==
+
+= 1.3 (November 28, 2026) =
+* Security: Added capability checks to the voice list request and restricted it to supported AWS regions.
+* Security: The Text to Speech button and modal are shown only to users with the required role.
+* Fixed - Text containing "&" or "<" (e.g. "Q&A" in the post title) failing with SSML enabled.
+* Fixed - Fatal error on failed Amazon Polly requests; AWS error messages are now shown instead of saving the error as an audio file.
+* Fixed - Selected text being ignored in the block editor (iframed editor canvas), sending the whole post instead.
+* Fixed - The AI disclosure was added to every MP3 inserted in the classic editor, not only to generated audio.
+* Fixed - The installer running on every request on network-activated multisite installs.
+* Fixed - Fatal error in wp-admin when the role selected in settings no longer exists.
+* Fixed - A new AWS access key could be ignored on save when it started with the same characters as the old one.
+* Fixed - Empty audio being inserted when a Pro-only provider is selected.
+* Fixed - Audio not being inserted into classic editors without TinyMCE, and selection handling with multiple editors.
+* Fixed - Untranslatable strings due to wrong text domains.
+* Improved - Editor scripts are loaded only on post edit screens.
+* Improved - Increased the Amazon Polly request timeout for long texts.
+* Updated plugin dependencies
+* Tested with WordPress 7.2
 
 = 1.2.1 (August 17, 2026) =
 * Tested with WordPress 7.1
