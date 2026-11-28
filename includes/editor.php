@@ -290,10 +290,17 @@ function render_template() {
 /**
  * Register editor assets
  *
+ * @param string $hook Current admin page hook.
+ *
  * @return void
  * @since 1.0
  */
-function editor_assets() {
+function editor_assets( $hook ) {
+	// The modal is only rendered on post edit screens, see render_template().
+	if ( ! in_array( $hook, [ 'post-new.php', 'post.php' ], true ) ) {
+		return;
+	}
+
 	if ( ! current_user_can( get_required_capability() ) ) {
 		return;
 	}
