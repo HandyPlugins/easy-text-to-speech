@@ -65,7 +65,10 @@ function convert_text_to_voice( $text, $voice_id, $engine, $post_id = 0 ) {
 	$voice_text = $text;
 
 	if ( $settings['enable_ssml'] ) {
-		$voice_text = sprintf( '<speak>%s</speak>', $text );
+		// SSML must be valid XML: escape bare "&" (e.g. "Q&A") and "<" that doesn't start a tag, keep user's SSML tags.
+		$voice_text = preg_replace( '/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-f]+);)/i', '&amp;', $text );
+		$voice_text = preg_replace( '/<(?![a-z\/!?])/i', '&lt;', $voice_text );
+		$voice_text = sprintf( '<speak>%s</speak>', $voice_text );
 	}
 
 	$polly_args = [
