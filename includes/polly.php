@@ -116,6 +116,8 @@ function convert_text_to_voice( $text, $voice_id, $engine, $post_id = 0 ) {
 		return $attachment_id;
 	}
 
+	update_post_meta( $attachment_id, '_easytts_generated', 1 );
+
 	return $attachment_id;
 }
 

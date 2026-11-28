@@ -348,17 +348,17 @@ function editor_assets() {
 function add_audio_disclosure( $html, $id ) {
 	$attachment = get_post( $id );
 
-	if ( 'audio/mpeg' === $attachment->post_mime_type ) {
-		$title    = get_the_title( $id );
-		$filename = sanitize_file_name( $title );
-		$filename = sprintf( 'easytts_%s', $filename );
-		$filename = apply_filters( 'easytts_file_name', $filename, $id );
+	if ( ! $attachment || 'audio/mpeg' !== $attachment->post_mime_type ) {
+		return $html;
+	}
 
-		if ( false !== strpos( $filename, 'easytts_' ) ) {
-			$settings = \EasyTTS\Utils\get_settings();
-			if ( ! empty( $settings['tts_disclosure'] ) ) {
-				$html .= '<p class="easytts-audio-disclosure">' . esc_html( $settings['tts_disclosure'] ) . '</p>';
-			}
+	// Files generated before the meta flag was introduced still carry the "easytts_" prefix.
+	$is_generated = get_post_meta( $id, '_easytts_generated', true ) || 0 === strpos( wp_basename( (string) get_attached_file( $id ) ), 'easytts_' );
+
+	if ( $is_generated ) {
+		$settings = \EasyTTS\Utils\get_settings();
+		if ( ! empty( $settings['tts_disclosure'] ) ) {
+			$html .= '<p class="easytts-audio-disclosure">' . esc_html( $settings['tts_disclosure'] ) . '</p>';
 		}
 	}
 
