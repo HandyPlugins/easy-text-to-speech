@@ -41,6 +41,10 @@ function add_media_buttons( $editor_id ) {
 		return;
 	}
 
+	if ( ! current_user_can( get_required_capability() ) ) {
+		return;
+	}
+
 	if ( isset( $_GET['action'] ) && 'elementor' === $_GET['action'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		return; // Don't show button in Elementor editor.
 	}
@@ -64,6 +68,10 @@ function render_template() {
 
 	if ( ! in_array( $hook_suffix, $allowed_pages, true ) ) {
 		return true;
+	}
+
+	if ( ! current_user_can( get_required_capability() ) ) {
+		return;
 	}
 
 	$settings = \EasyTTS\Utils\get_settings();

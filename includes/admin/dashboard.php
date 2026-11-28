@@ -9,6 +9,7 @@ namespace EasyTTS\Admin\Dashboard;
 
 use EasyTTS\Encryption;
 use function EasyTTS\Polly\convert_text_to_voice;
+use function EasyTTS\Polly\get_supported_regions;
 use function EasyTTS\Polly\get_supported_voices;
 use function EasyTTS\Polly\render_voice_selections;
 use function EasyTTS\Utils\get_decrypted_value;
@@ -181,6 +182,12 @@ function voice_list_callback() {
 	}
 	$settings = \EasyTTS\Utils\get_settings();
 
+	// Unsaved credentials and region come from the settings form, so only settings managers may send them.
+	$required_capability = isset( $_POST['data'] ) ? ( EASYTTS_IS_NETWORK ? 'manage_network' : 'manage_options' ) : get_required_capability();
+	if ( ! current_user_can( $required_capability ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'You do not have permission to perform this action!', 'easy-text-to-speech' ) ] );
+	}
+
 	if ( isset( $_POST['data'] ) ) {
 		parse_str( wp_unslash( $_POST['data'] ), $form_data ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		$region     = sanitize_text_field( $form_data['aws_polly_region'] );
@@ -204,6 +211,11 @@ function voice_list_callback() {
 
 	if ( empty( $access_key ) || empty( $secret_key ) ) {
 		wp_send_json_error( [ 'message' => esc_html__( 'Empty access key or secret!', 'easy-text-to-speech' ) ] );
+	}
+
+	// The region becomes part of the request host, never let arbitrary values through.
+	if ( ! array_key_exists( $region, get_supported_regions() ) ) {
+		wp_send_json_error( [ 'message' => esc_html__( 'Invalid region!', 'easy-text-to-speech' ) ] );
 	}
 
 	$voices = get_supported_voices( $region, $engine, $access_key, $secret_key );
